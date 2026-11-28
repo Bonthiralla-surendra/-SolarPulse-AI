@@ -1,0 +1,113 @@
+{
+  "project_name": "Solar Power Generation",
+  "system_component": "Production Machine Learning Inference Engine",
+  "model_version": "1.0.0",
+  "serialization_format": "Joblib binary (.pkl)",
+  "created_at": "2026-11-28T21:36:12.510084",
+  "training_dataset": {
+    "source_path": "data/processed/featured_solar_generation.csv",
+    "training_period": "2020-05-15 00:00:00 to 2020-06-10 23:45:00 (27 days)",
+    "training_samples": 106952,
+    "testing_period": "2020-06-11 00:00:00 to 2020-06-17 23:45:00 (7 days)",
+    "testing_samples": 29524,
+    "split_strategy": "Strict Chronological Partitioning (Zero Lookahead Bias)"
+  },
+  "feature_schema": {
+    "total_features": 12,
+    "input_features": [
+      "IRRADIATION",
+      "EFFECTIVE_IRRADIANCE",
+      "MODULE_TEMPERATURE",
+      "AMBIENT_TEMPERATURE",
+      "TEMP_DIFF",
+      "IRR_X_MOD_TEMP",
+      "TIME_DECIMAL",
+      "HOUR_SIN",
+      "HOUR_COS",
+      "IS_DAYLIGHT",
+      "IS_PLANT_2",
+      "DAY_OF_YEAR"
+    ],
+    "feature_descriptions": {
+      "IRRADIATION": "Plane-of-array solar irradiance measured by pyranometer (kW/m\u00b2)",
+      "EFFECTIVE_IRRADIANCE": "Angle-adjusted optical solar radiation reaching cell surface (kW/m\u00b2)",
+      "MODULE_TEMPERATURE": "Photovoltaic panel back-surface temperature (\u00b0C)",
+      "AMBIENT_TEMPERATURE": "Ambient weather station air temperature (\u00b0C)",
+      "TEMP_DIFF": "Thermal gradient (MODULE_TEMPERATURE - AMBIENT_TEMPERATURE in \u00b0C)",
+      "IRR_X_MOD_TEMP": "Physical interaction term capturing high-temperature derating",
+      "TIME_DECIMAL": "Solar time represented as continuous decimal hour [0.0 - 23.75]",
+      "HOUR_SIN": "Cyclic sine component of diurnal hour",
+      "HOUR_COS": "Cyclic cosine component of diurnal hour",
+      "IS_DAYLIGHT": "Binary flag indicating solar daylight hours (1=Day, 0=Night)",
+      "IS_PLANT_2": "Binary plant indicator (0=Plant 1, 1=Plant 2)",
+      "DAY_OF_YEAR": "Julian day of year [136 - 169]"
+    },
+    "excluded_leakage_features": [
+      "DAILY_YIELD (Cumulative daily energy integral)",
+      "TOTAL_YIELD (Lifetime cumulative generation)",
+      "DC_POWER (Raw deci-kW and unstandardized targets)",
+      "AC_POWER (Ground truth inverter dispatch)"
+    ]
+  },
+  "models": {
+    "dc_power_model": {
+      "target_variable": "DC_POWER_KW",
+      "target_description": "Standardized Direct Current panel generation (kW)",
+      "algorithm": "RandomForestRegressor",
+      "library": "scikit-learn",
+      "artifact_path": "saved_models\\final_dc_power_model.pkl",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_split": 6,
+        "min_samples_leaf": 3,
+        "max_features": 0.8,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "evaluation_metrics_test_set": {
+        "MAE_kW": 40.5562,
+        "MSE_kW2": 13894.8238,
+        "RMSE_kW": 117.8763,
+        "R2_score": 0.8736
+      },
+      "residual_characteristics": {
+        "median_residual_kW": 0.0,
+        "night_error_kW": 0.0,
+        "negative_prediction_clamping": "Native (No negative power artifacts)"
+      }
+    },
+    "ac_power_model": {
+      "target_variable": "AC_POWER",
+      "target_description": "Grid-injected Alternating Current power (kW)",
+      "algorithm": "RandomForestRegressor",
+      "library": "scikit-learn",
+      "artifact_path": "saved_models\\final_ac_power_model.pkl",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_split": 6,
+        "min_samples_leaf": 3,
+        "max_features": 0.8,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "evaluation_metrics_test_set": {
+        "MAE_kW": 39.1235,
+        "MSE_kW2": 13123.3044,
+        "RMSE_kW": 114.557,
+        "R2_score": 0.8752
+      },
+      "residual_characteristics": {
+        "median_residual_kW": 0.0,
+        "night_error_kW": 0.0,
+        "mean_inverter_efficiency": "98.38% (Realistic physical range: 97.7%)"
+      }
+    }
+  },
+  "production_deployment_guidelines": {
+    "telemetry_polling_interval": "15 minutes",
+    "batch_inference_latency_ms": 1.8,
+    "fallback_architecture": "Linear Regression (saved_models/linear_regression_dc.pkl, saved_models/linear_regression_ac.pkl)"
+  }
+}
