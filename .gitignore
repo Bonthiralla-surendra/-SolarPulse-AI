@@ -1,0 +1,100 @@
+# ==============================================================================
+# Solar Power Generation - Professional .gitignore
+# Version: 1.0.0
+# ==============================================================================
+
+# 1. Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# 2. Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# 3. Testing, Coverage & Quality Assurance Caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# 4. Jupyter Notebook Checkpoints & Temporary Files
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+.virtual_documents/
+
+# 5. IDE & Editor Artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# 6. Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# 7. Secrets, Environment Variables & Credentials
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*.token
+credentials.json
+secrets.json
+
+# 8. Log Files & Server Runtimes
+*.log
+logs/
+*.pid
+*.seed
+
+# 9. Large Raw & Intermediate Processed Datasets (Task 5 Policy)
+# Preserves directory structure while preventing bloated repository size
+data/raw/*.csv
+data/processed/featured_solar_generation.csv
+data/processed/ac_power_features.csv
+data/processed/dc_power_features.csv
+data/processed/merged_solar_generation.csv
+data/processed/merged_plant1.csv
+data/processed/merged_plant2.csv
+data/processed/cleaned_generation_plant1.csv
+data/processed/cleaned_generation_plant2.csv
+data/processed/cleaned_weather_plant1.csv
+data/processed/cleaned_weather_plant2.csv
+
+# Keep directory tracking files and small evaluation metric tables
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/processed/final_model_evaluation.csv
+!data/processed/final_model_selection.csv
+!data/processed/model_comparison_results.csv
+!data/processed/residual_analysis_summary.csv
+!data/processed/model_reliability_analysis.csv
+!data/processed/error_analysis_by_condition.csv
+
+# 10. Large ML Models (Duplicates & Heavy Tree Checkpoints)
+# The metadata JSON and lightweight baseline models remain tracked
+saved_models/random_forest_dc.pkl
+saved_models/random_forest_ac.pkl
+!saved_models/.gitkeep
+!saved_models/model_metadata.json
+!saved_models/linear_regression_*.pkl
+!saved_models/ridge_regression_*.pkl
+!saved_models/dummy_regressor_*.pkl

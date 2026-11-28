@@ -1,0 +1,29 @@
+# ==============================================================================
+# Solar Power Generation - Production Dependencies & Quality Assurance
+# Python Version: 3.12+
+# ==============================================================================
+
+# Core Data Manipulation & Mathematics
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+
+# Machine Learning & Serialization
+scikit-learn>=1.4.0
+joblib>=1.4.0
+
+# Data Visualization & Charting
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.20.0
+
+# Interactive Dashboard & Web API
+streamlit>=1.35.0
+fastapi>=0.110.0
+pydantic>=2.7.0
+
+# Interactive Notebooks & Exploration
+jupyter>=1.0.0
+
+# Automated Testing & Quality Assurance
+pytest>=8.0.0
