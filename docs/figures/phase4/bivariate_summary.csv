@@ -1,0 +1,7 @@
+feature_x,feature_y,overall_pearson_r,plant1_pearson_r,plant2_pearson_r,relationship_nature
+IRRADIATION,AC_POWER,0.8848,0.9893,0.7809,Strong Positive
+IRRADIATION,DC_POWER,0.6644,0.9894,0.781,Moderate Positive
+MODULE_TEMPERATURE,AC_POWER,0.8524,0.9549,0.7496,Strong Positive
+AMBIENT_TEMPERATURE,AC_POWER,0.5742,0.7249,0.5633,Moderate Positive
+DC_POWER,AC_POWER,0.7486,1.0,1.0,Strong Positive
+IRRADIATION,DAILY_YIELD,-0.0117,0.0783,-0.108,Weak / Non-linear

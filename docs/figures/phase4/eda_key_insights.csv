@@ -1,0 +1,10 @@
+category,finding,evidence,domain_explanation
+Generation Insights,Extreme Zero-Inflation (49.54% Zeros),AC_POWER and DC_POWER are 0 for 49.54% of observations,Direct result of diurnal solar cycle; no power generated between 7:00 PM and 5:45 AM.
+Generation Insights,Plant 1 vs Plant 2 DC Power Scale Divergence,"Max DC power is 14,471 in Plant 1 vs 1,420 in Plant 2","Plant 1 logged raw DC in Watts (~10:1 ratio with AC kW), while Plant 2 logged DC in kW."
+Weather Insights,Intense PV Module Solar Heat Absorption,Module temp peaks at 66.6°C compared to 39.2°C ambient air,"Dark silicon cells absorb incident solar flux, creating up to 27°C thermal differential over ambient air."
+Correlation Insights,Solar Irradiation is Primary Generation Driver,"Pearson r = +0.8848 overall (+0.9893 in Plant 1, +0.7809 in Plant 2)",Photovoltaic effect directly excites silicon electron flow proportional to incident solar photon flux.
+Correlation Insights,Severe Multicollinearity between Predictors,Pearson r between IRRADIATION and MODULE_TEMPERATURE is +0.9511,Solar irradiation heats the modules simultaneously while generating power; requires regularization in ML.
+Time-Based Insights,Symmetric Diurnal Solar Output Bell Curve,Average AC power peaks at 808.48 kW at solar noon (12:00 PM),"Follows sun elevation angle; begins at 6:00 AM (56.6 kW), peaks at 12:00 PM, drops to 26.3 kW by 6:00 PM."
+Plant Comparison Insights,Identical Daily Energy Delivery Despite Peak Differences,"Mean daily yield is 3,295.97 kWh (Plant 1) vs 3,294.89 kWh (Plant 2)","Plant 2 generates over slightly wider early/late shoulder hours, matching Plant 1 cumulative output."
+Machine Learning Insights,Recommended Predictor Features for Phase 6,"IRRADIATION, MODULE_TEMPERATURE, AMBIENT_TEMPERATURE, HOUR, PLANT_ID",Provide maximum physical variance explanation for AC_POWER and DC_POWER targets while avoiding yield leakage.
+Machine Learning Insights,Features to Exclude from ML Input (Data Leakage / Redundancy),"DAILY_YIELD, TOTAL_YIELD, and cross-power targets",Daily yield is a future cumulative total (causes target leakage); DC power is a co-target not known at inference.
