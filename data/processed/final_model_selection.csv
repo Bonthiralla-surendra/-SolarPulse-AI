@@ -1,0 +1,3 @@
+Target,Selected_Champion_Model,Artifact_Path,Model_Size_MB,Test_MAE_kW,Test_RMSE_kW,Test_R2,Deployment_Role,Fallback_Alternative
+DC_POWER_KW,Random Forest Regression,saved_models/random_forest_dc.pkl,33.94,40.5562,117.8763,0.8736,Production Primary Champion,Linear Regression (saved_models/linear_regression_dc.pkl)
+AC_POWER,Random Forest Regression,saved_models/random_forest_ac.pkl,34.04,39.1235,114.557,0.8752,Production Primary Champion,Linear Regression (saved_models/linear_regression_ac.pkl)

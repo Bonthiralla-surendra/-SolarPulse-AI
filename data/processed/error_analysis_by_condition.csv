@@ -1,0 +1,11 @@
+Category,Subgroup,N_Samples,Mean_Actual_kW,RF_MAE_kW,RF_RMSE_kW,LR_MAE_kW,LR_RMSE_kW
+Irradiance Regime,1. Zero (0.0 kW/m²),12936,0.0,0.0,0.0,20.25,23.14
+Irradiance Regime,2. Low (0.0-0.2 kW/m²),6402,109.97,6.57,10.87,32.29,38.54
+Irradiance Regime,3. Medium (0.2-0.6 kW/m²),7788,542.27,74.42,133.43,93.06,145.83
+Irradiance Regime,4. High (>0.6 kW/m²),2398,844.5,222.46,321.62,251.89,343.3
+Diurnal Time Band,1. Night (19:00-05:45),13552,0.0,0.0,0.0,20.29,23.15
+Diurnal Time Band,2. Morning Ramp (06:00-10:45),6116,380.4,47.94,116.87,70.93,132.32
+Diurnal Time Band,3. Midday Peak (11:00-14:45),4928,674.81,156.9,245.9,174.58,259.18
+Diurnal Time Band,4. Afternoon Decay (15:00-18:45),4928,263.86,17.99,34.69,46.32,62.57
+Plant Facility,Plant 1,14740,273.23,18.85,53.61,38.61,68.51
+Plant Facility,Plant 2,14784,197.84,59.34,152.78,83.08,163.56
